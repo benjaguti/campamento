@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVIVADORES - Campamento 2026</title> <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f3efe4;
+            /* beige cálido */
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #5a3e1b !important;
+            /* marrón oscuro */
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #f2d68c !important;
+            /* amarillo cálido */
+        }
+
+        header {
+            height: 800px;
+            position: relative;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Secciones */
+        section {
+            padding: 60px 20px;
+        }
+
+        h2 {
+            color: #3d5f2d;
+            /* verde oliva */
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #e7dfc8;
+            text-align: center;
+            padding: 30px;
+            color: #4b3a26;
+            margin-top: 50px;
+        }
+
+        .icono {
+            font-size: 1.5rem;
+            color: #5a3e1b;
+            margin-right: 10px;
+        }
+
+        #contador {
+            font-size: 7.5rem;
+            letter-spacing: 2px;
+            color: #3d5f2d;
+        }
+
+        #inicio {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Marca de agua ocupando TODO el ancho */
+        #inicio::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('fondo.jpeg');
+            background-size: cover;
+            /* ← ahora ocupa todo el ancho */
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.5;
+            /* ← marca de agua al 50% */
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #inicio .container {
+            position: relative;
+            z-index: 1;
+        }
+.btn-marron {
+    background-color: #8B5A2B !important;  /* Marrón del sitio */
+    border-color: #8B5A2B !important;
+    color: #fff !important;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.btn-marron:hover {
+    background-color: #724a23 !important; /* Un poco más oscuro */
+    border-color: #724a23 !important;
+}
+
+
+/* Espaciado general */
+.inscripciones-section {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* Botón marrón */
+.btn-marron {
+    background-color: #5a3e1b !important;
+    border-color: #5a3e1b !important;
+    color: #fff !important;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+.btn-marron:hover {
+    background-color: #4b3316 !important;
+}
+
+/* Evita que el video invada la siguiente sección */
+.inscripciones-section {
+    position: relative;
+    overflow: visible !important;
+    padding-bottom: 40px;
+}
+
+/* --- VIDEO SIEMPRE DENTRO DEL CONTENEDOR --- */
+.video-inscripcion {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    position: relative !important;
+    display: block;
+    z-index: 2;
+}
+
+/* --- COLUMNAS EN MÓVIL BAJAN UNA DEBAJO DE OTRA --- */
+@media (max-width: 768px) {
+
+    .inscripciones-section .row {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: wrap !important;
+    }
+
+    .inscripciones-section .col-md-7,
+    .inscripciones-section .col-md-5 {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .video-inscripcion {
+        margin-top: 25px;
+        margin-bottom: 15px;
+    }
+}
+
+    </style>
+</head>
+
+<body> <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container"> <a class="navbar-brand fw-bold" href="#">AVIVADORES</a> <button class="navbar-toggler"
+                type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"> <span
+                    class="navbar-toggler-icon"></span> </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#vision">Propósito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#lema">Inscripciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ubicacion">Ubicación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav> <!-- HEADER CON VIDEO BACKGROUND -->
+    <header> <video autoplay muted loop playsinline class="position-absolute top-50 start-50 translate-middle"
+            style="min-width: 100%; min-height: 100%; object-fit: cover; opacity: 0.35;">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.45);"></div>
+        <div class="container position-relative" style="padding-top: 120px;">
+            <!-- <h1 class="fw-bold" style="font-size: 4.5rem; line-height: 1.1; text-align:center; font-family: 'Poppins', sans-serif;"> CAMPAMENTO DE JÓVENES 2026<br> <span class="fw-bold">ALIMENTANDO EL FUEGO</span> </h1>-->
+        </div>
+    </header> <!-- INICIO -->
+    <section id="inicio" class="bg-light d-flex justify-content-center align-items-center">
+        <div class="container text-center">
+            <h1>ESTAMOS A ...</h1>
+            <div class="mt-5">
+                <div id="contador" class="fw-bold"></div>
+            </div>
+        </div>
+    </section> <!-- VISIÓN -->
+    <section id="vision" style="height:800px;">
+        <div class="container">
+            <h1>UN LLAMADO A ALIMENTAR EL FUEGO</h1> <br>
+            <p> Timoteo fue el discipulo amado de Pablo, a él se le encomendo la tarea de pastorear la iglesia de Éfeso,
+                comenzó bien la obra, dirigiendola con denuedo, pero hubo un momento en su vida, donde vino el temor y
+                la timidez. Pablo consciente de esto, instruye a Timoteo: </p> <br>
+            <h3 class="text-center"><em>2 Timoteo 1:6</em></h3> <!-- centrado + cursiva --> <br>
+            <p class="text-center" style="font-style: italic;"> Por esta razón, te recuerdo que avives el fuego del don
+                espiritual que Dios te dio cuando te impuse mis manos. </p> <br>
+            <p> Hoy vivimos en medio de un mundo en donde cada dia nos insita a apagarnos, a guardar y sepultar los
+                dones y sueños que Dios nos entregó. Pero fuimos llamados a ser luz y sal, a ser los pies y las manos de
+                Jesús en este tiempo, a preparar su camino. Sentimos este llamado, a ALIMENTAR EL FUEGO, ser encendidos
+                completamente por él y para él. </p> <br>
+            <p> Este campamento es solo el COMIENZO. </p>
+        </div>
+    </section> <!-- LEMA -->
+    <section id="lema" class="bg-light">
+<div class="container inscripciones-section">
+    <div class="row">
+
+        <!-- IZQUIERDA: Texto -->
+        <div class="col-md-7">
+            <h1>INSCRIPCIONES</h1>
+            <br>
+            <h2>TERMINOS Y CONDICIONES</h2>
+
+            <p>Puedes descargar los términos y condiciones haciendo clic aquí:</p>
+            <br>
+
+            <a href="TÉRMINOS Y CONDICIONES _ CAMPAMENTO 2026.docx"
+               download
+               class="btn btn-marron">
+                Descargar requisitos
+            </a>
+
+            <br><br>
+
+            <p>Recordar que deben presentar firmado los términos y condiciones del campamento antes del 20/01/2026</p>
+
+            <br><br>
+
+            <h2>COSTO</h2>
+            <p>El campamento tendrá el costo de 130.000 pesos por persona.</p>
+            <p>En caso que esten en condiciones de acceder a alguna promo, solicitar mas información a nuestro CONTACTO: "INFO CAMPA" disponible al final de esta página</p>
+        </div>
+
+        <!-- DERECHA: VIDEO -->
+        <div class="col-md-5 d-flex justify-content-center align-items-center">
+            <video class="video-inscripcion" autoplay muted loop playsinline>
+                <source src="video-campa.mp4" type="video/mp4">
+                Tu navegador no soporta el video.
+            </video>
+        </div>
+
+    </div>
+</div>
+    </section> <!-- UBICACIÓN -->
+    <section id="ubicacion">
+        <div class="container">
+            <h2><i class="bi bi-geo-alt icono"></i>UBICACIÓN</h2>
+            <p>El Campamento se realizará en la Asociación Civil Campos Blancos</p>
+<br>
+            <div class="ratio ratio-16x9"> <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4193.1789593455605!2d-64.13968492353868!3d-31.33717539242812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432975d40d56b7d%3A0x8d9ac5dca98dcb8c!2sAsociacion%20Civil%20Campos%20Blancos!5e1!3m2!1ses-419!2sar!4v1760967050813!5m2!1ses-419!2sar"
+                    style="border:0;" allowfullscreen loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe> </div>
+        </div>
+    </section> <!-- CONTACTO -->
+    <section id="contacto" class="bg-light">
+        <div class="container">
+            <h2>CONTACTO</h2>
+            <p style="font-size:1.25rem;"> <i class="bi bi-whatsapp icono" style="color:#25D366;"></i> WhatsApp: <a
+                    href="https://wa.me/5493516231909?text=Hola%2C%20quiero%20mas%20info%20del%20campa" target="_blank"
+                    style="font-size:1.25rem;"> INFO CAMPA </a> </p>
+            <p style="font-size:1.25rem;"> <i class="bi bi-instagram icono" style="color:#C13584;"></i> Instagram: <a
+                    href="https://www.instagram.com/avivadoresgcj?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                    target="_blank"> @avivadoresgcj </a> </p>
+        </div>
+    </section> <!-- FOOTER -->
+    <footer>
+        <div class="container"> &copy; 2025 AVIVADORES. Todos los derechos reservados. </div>
+    </footer> <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- CONTADOR -->
+<script>
+function actualizarContador() {
+
+    const fechaObjetivo = new Date("2026-01-30T00:00:00").getTime();
+    const ahora = new Date().getTime();
+    const diferencia = fechaObjetivo - ahora;
+
+    if (diferencia <= 0) {
+        document.getElementById("contador").innerHTML = "¡Llegó el día!";
+        return;
+    }
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    document.getElementById("contador").innerHTML = 
+        `${dias} días ${horas.toString().padStart(2,'0')}:${minutos.toString().padStart(2,'0')}:${segundos.toString().padStart(2,'0')}`;
+}
+
+setInterval(actualizarContador, 1000);
+actualizarContador();
+</script>
+</body>
+
+</html>
