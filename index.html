@@ -146,7 +146,8 @@
 
 /* --- VIDEO SIEMPRE DENTRO DEL CONTENEDOR --- */
 .video-inscripcion {
-    width: 100%;
+    width: 85%;
+    border-radius:10px;
     max-width: 100%;
     height: auto;
     position: relative !important;
@@ -170,6 +171,7 @@
     }
 
     .video-inscripcion {
+        width:100%;
         margin-top: 25px;
         margin-bottom: 15px;
     }
@@ -183,6 +185,20 @@
 h1, h2, li {
     font-family: 'Danbury', serif !important;
 }
+.fotos-inscripcion img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* En escritorio: 3 imágenes en fila */
+@media (min-width: 768px) {
+    .fotos-inscripcion img {
+        margin-bottom: 0;
+    }
+}
+
+
     </style>
 </head>
 
@@ -272,6 +288,18 @@ h1, h2, li {
                 <source src="video-campa.mp4" type="video/mp4">
                 Tu navegador no soporta el video.
             </video>
+
+        </div>
+         <div class="row fotos-inscripcion mt-4">
+    <div class="col-12 col-md-4">
+        <img src="foto1.jpeg" alt="Foto 1">
+    </div>
+    <div class="col-12 col-md-4">
+        <img src="foto2.jpeg" alt="Foto 2">
+    </div>
+    <div class="col-12 col-md-4">
+        <img src="foto3.jpeg" alt="Foto 3">
+    </div>
         </div>
 
     </div>
